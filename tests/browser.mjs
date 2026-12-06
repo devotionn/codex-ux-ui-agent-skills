@@ -27,6 +27,12 @@ try{
   await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/orders')&&r.request().method()==='POST'),page.locator('#retry').click()]);
   await page.waitForFunction(()=>document.querySelector('#order-state').textContent.includes('#'));
   assert.notEqual(await page.locator('#order-state').textContent(),confirmed);
+  await page.locator('#idempotent').check();
+  await page.locator('#item').fill('different payload');
+  const newResponse=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/orders')&&r.request().method()==='POST'),page.locator('#order').click()]);
+  assert.equal(newResponse[0].status(),201);
+  assert.equal((await newResponse[0].json()).item,'different payload');
+  await page.waitForFunction(()=>document.querySelector('#order-state').textContent.includes('#'));
   const handle=page.locator('#handle');
   const rect=await handle.boundingBox();
   await page.mouse.move(rect.x+20,rect.y+20);

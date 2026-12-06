@@ -34,25 +34,32 @@
       "UX-034"
     ],
     "problem": "Retries and concurrent requests may create duplicate orders.",
-    "applicable": "One logical operation with stable key and immutable payload.",
-    "not_applicable": "Production multi-process or durable order services without a shared transactional store.",
+    "applicable": "Local single logical operation with immutable payload/key and SQLite transactional storage.",
+    "not_applicable": "Distributed production, real payment, or multi-host order services.",
     "states": [
       "idle",
+      "editing",
       "pending",
       "confirmed",
       "unknown",
       "failed"
     ],
     "transitions": [
+      "idle -> editing",
       "idle -> pending",
+      "editing -> pending",
       "pending -> confirmed",
       "pending -> unknown",
       "pending -> failed",
-      "unknown -> pending"
+      "unknown -> pending",
+      "failed -> pending",
+      "confirmed -> pending",
+      "confirmed -> editing",
+      "failed -> editing"
     ],
-    "failure": "Retry same key; reject conflicting payload.",
+    "failure": "Unknown blocks new operations; retry original key and payload; conflicting payload returns 409.",
     "accessibility": "Announce actual confirmation via status text; never imply server success while pending.",
-    "acceptance": "Concurrent same-key requests create exactly one order; changed payload receives 409.",
+    "acceptance": "Same-key concurrent SQLite requests produce exactly one row; changed payload with same key returns 409; a new operation uses a new key.",
     "implementation": "playground/server.py",
     "test": "tests/test_orders.py",
     "maturity": "prototype"

@@ -21,10 +21,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node --test tests/order-state.test.mjs
       - run: npm install --no-save --package-lock=false playwright@1.51.1
       - run: npx playwright install --with-deps chromium
       - run: |
-          python playground/server.py > /tmp/ux-server.log 2>&1 &
+          UX_ORDER_DB=/tmp/ux-orders-${{ github.run_id }}-${{ github.run_attempt }}.sqlite3 python playground/server.py > /tmp/ux-server.log 2>&1 &
           for i in {1..30}; do
             curl -fsS http://127.0.0.1:8765/ >/dev/null && break
             sleep 1

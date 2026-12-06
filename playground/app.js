@@ -1,3 +1,4 @@
+import {initialOrder,transition,restoreOrder} from "./order-state.mjs";
 const $ = id => document.getElementById(id);
 const chat=$("chat");
 let sequence=0, timer=null, generation=0;
@@ -22,25 +23,66 @@ $("stream").onclick=()=>{
     if(i===5){clearInterval(timer);timer=null;$("chat-state").textContent="完成";}
   },120);
 };
-let key=null, payload=null, attempt=0;
-const item=$("item");
-try{item.value=localStorage.getItem("ux-demo-draft")??item.value;}catch{}
-item.oninput=()=>{try{localStorage.setItem("ux-demo-draft",item.value);}catch{}};
-async function submit(retry){
-  if(!retry||!key){key=crypto.randomUUID();payload=item.value;}
-  const useKey=retry&&!$("idempotent").checked?crypto.randomUUID():key;
-  const mine=++attempt;
-  $("order-state").textContent="等待服务端确认";
-  try{
-    const res=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:useKey,item:payload})});
-    const data=await res.json();
-    if(mine!==attempt)return;
-    $("order-state").textContent=res.ok?"服务端确认订单 #"+data.id:"失败："+data.error;
-  }catch{if(mine===attempt)$("order-state").textContent="结果未知，可用相同幂等键重试";}
+let order=initialOrder(), controller=null;
+const item=$("item"), storageKey="ux-demo-order-v1";
+try{
+  item.value=localStorage.getItem("ux-demo-draft")??item.value;
+  order=restoreOrder(JSON.parse(localStorage.getItem(storageKey)));
+}catch{}
+function persist(){
+  try{localStorage.setItem(storageKey,JSON.stringify(order));}catch{
+    $("order-warning").textContent="无法保存操作，刷新后的恢复不受保证";
+  }
 }
-$("order").onclick=()=>submit(Boolean(key));
+function renderOrder(message){
+  const blocked=["pending","unknown"].includes(order.status);
+  item.disabled=blocked;
+  $("order").disabled=blocked;
+  $("fresh").disabled=blocked;
+  $("retry").disabled=!order.operation||!["confirmed","failed","unknown"].includes(order.status);
+  $("cancel-order").disabled=order.status!=="pending";
+  $("order-state").textContent=message??({
+    idle:"未提交",editing:"编辑中",pending:"等待服务端确认",confirmed:"已确认，可重放同一操作",
+    failed:"请求被拒绝，可重试或新建",unknown:"结果未知，只能用原幂等键恢复"
+  }[order.status]);
+}
+item.oninput=()=>{
+  order=transition(order,{type:"edit"});
+  try{localStorage.setItem("ux-demo-draft",item.value);}catch{}
+  renderOrder();
+};
+async function submit(retry){
+  const next=transition(order,retry?{type:"retry"}:{type:"submit",key:crypto.randomUUID(),item:item.value});
+  if(next===order)return;
+  order=next;persist();renderOrder();
+  const {key,item:payload}=order.operation;
+  const mine=order.attempt;
+  // The unchecked teaching mode deliberately violates idempotency on retries only.
+  const useKey=retry&&!$("idempotent").checked?crypto.randomUUID():key;
+  const localController=new AbortController();controller=localController;
+  function settle(status,message){
+    const next=transition(order,{type:"settle",attempt:mine,key,status});
+    if(next===order)return;
+    order=next;persist();renderOrder(message);
+  }
+  try{
+    const res=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({key:useKey,item:payload}),signal:localController.signal});
+    const data=await res.json();
+    if(res.ok&&Number.isInteger(data.id))settle("confirmed","服务端确认订单 #"+data.id);
+    else if(res.status>=400&&res.status<500)settle("failed","失败："+data.error);
+    else settle("unknown","结果未知，只能用原幂等键恢复");
+  }catch{settle("unknown","结果未知，只能用原幂等键恢复");}
+  finally{if(controller===localController)controller=null;}
+}
+$("order").onclick=()=>submit(false);
 $("retry").onclick=()=>submit(true);
-$("fresh").onclick=()=>{attempt++;key=null;payload=null;$("order-state").textContent="未提交";};
+$("fresh").onclick=()=>{order=transition(order,{type:"new"});persist();renderOrder();};
+$("cancel-order").onclick=()=>{
+  order=transition(order,{type:"cancel"});
+  controller?.abort();persist();renderOrder();
+};
+renderOrder();
 const handle=$("handle"), track=$("track");
 let active=null, x=0, start=0, original=0;
 function move(value){x=Math.max(0,Math.min(track.clientWidth-handle.offsetWidth,value));handle.style.left=x+"px";$("drag-state").textContent="位置 "+Math.round(x);}
