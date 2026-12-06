@@ -17,14 +17,14 @@ try{
   const count=await page.locator('#chat .msg').count();
   await page.waitForTimeout(350);
   assert.equal(await page.locator('#chat .msg').count(),count);
-  await page.locator('#order').click();
+  await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/orders')&&r.request().method()==='POST'),page.locator('#order').click()]);
   await page.waitForFunction(()=>document.querySelector('#order-state').textContent.includes('#'));
   const confirmed=await page.locator('#order-state').textContent();
-  await page.locator('#retry').click();
+  await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/orders')&&r.request().method()==='POST'),page.locator('#retry').click()]);
   await page.waitForFunction(()=>document.querySelector('#order-state').textContent.includes('#'));
   assert.equal(await page.locator('#order-state').textContent(),confirmed);
   await page.locator('#idempotent').uncheck();
-  await page.locator('#retry').click();
+  await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/orders')&&r.request().method()==='POST'),page.locator('#retry').click()]);
   await page.waitForFunction(()=>document.querySelector('#order-state').textContent.includes('#'));
   assert.notEqual(await page.locator('#order-state').textContent(),confirmed);
   const handle=page.locator('#handle');
