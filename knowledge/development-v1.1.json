@@ -1,0 +1,435 @@
+{
+  "version": "dev-v1.1",
+  "kind": "development_regression_not_independent",
+  "k": 4,
+  "gates": {
+    "must_retrieve_coverage": 0.9,
+    "critical_miss_count": 0,
+    "forbidden_retrieval_count": 0,
+    "negative_query_false_positive_count": 0
+  },
+  "cases": [
+    {
+      "id": "DEV-001",
+      "query": "聊天加载历史消息导致阅读位置跳动",
+      "must_retrieve": [
+        "UX-021",
+        "UX-020"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Preserved legacy development label; nonlisted results are not presumed forbidden."
+    },
+    {
+      "id": "DEV-002",
+      "query": "从商品详情返回列表没有恢复滚动位置",
+      "must_retrieve": [
+        "UX-022"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Preserved legacy development label; nonlisted results are not presumed forbidden."
+    },
+    {
+      "id": "DEV-003",
+      "query": "提交订单网络超时重试产生重复订单",
+      "must_retrieve": [
+        "UX-031"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [
+        "UX-031"
+      ],
+      "rationale": "Preserved legacy development label; nonlisted results are not presumed forbidden."
+    },
+    {
+      "id": "DEV-004",
+      "query": "drag outside element loses pointer capture",
+      "must_retrieve": [
+        "UX-005"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Preserved legacy development label; nonlisted results are not presumed forbidden."
+    },
+    {
+      "id": "DEV-005",
+      "query": "弹窗焦点跑到背景，键盘焦点错误",
+      "must_retrieve": [
+        "UX-025"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Preserved legacy development label; nonlisted results are not presumed forbidden."
+    },
+    {
+      "id": "DEV-006",
+      "query": "快速切换查询后迟到响应覆盖结果",
+      "must_retrieve": [
+        "UX-032"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [
+        "UX-032"
+      ],
+      "rationale": "Preserved legacy development label; nonlisted results are not presumed forbidden."
+    },
+    {
+      "id": "DEV-007",
+      "query": "刷新页面后未提交草稿丢失",
+      "must_retrieve": [
+        "UX-023"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Preserved legacy development label; nonlisted results are not presumed forbidden."
+    },
+    {
+      "id": "DEV-008",
+      "query": "要求高风险操作人工审批",
+      "must_retrieve": [
+        "UX-069"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [
+        "UX-069"
+      ],
+      "rationale": "Preserved legacy development label; nonlisted results are not presumed forbidden."
+    },
+    {
+      "id": "DEV-009",
+      "query": "动态字体放大时布局溢出",
+      "must_retrieve": [
+        "UX-066"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Preserved legacy development label; nonlisted results are not presumed forbidden."
+    },
+    {
+      "id": "DEV-010",
+      "query": "quasar astrophysics",
+      "must_retrieve": [],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Preserved legacy development label; nonlisted results are not presumed forbidden."
+    },
+    {
+      "id": "DEV-011",
+      "query": "触摸容差 Touch Slop 与按钮尺寸是不同概念",
+      "must_retrieve": [
+        "UX-001"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Movement tolerance, not target dimensions."
+    },
+    {
+      "id": "DEV-012",
+      "query": "阈值抖动导致反复切换",
+      "must_retrieve": [
+        "UX-002"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Hysteresis stabilizes threshold transitions."
+    },
+    {
+      "id": "DEV-013",
+      "query": "横滑纵滚手势冲突",
+      "must_retrieve": [
+        "UX-004"
+      ],
+      "optional_relevant": [
+        "UX-001"
+      ],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Gesture direction ambiguity."
+    },
+    {
+      "id": "DEV-014",
+      "query": "拖拽取消 pointercancel 后不应提交",
+      "must_retrieve": [
+        "UX-006"
+      ],
+      "optional_relevant": [
+        "UX-005"
+      ],
+      "must_not_retrieve": [],
+      "critical_knowledge": [
+        "UX-006"
+      ],
+      "rationale": "Cancellation is safety critical."
+    },
+    {
+      "id": "DEV-015",
+      "query": "Scroll Snapping",
+      "must_retrieve": [
+        "UX-009"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Exact CSS concept."
+    },
+    {
+      "id": "DEV-016",
+      "query": "first feedback 感知延迟",
+      "must_retrieve": [
+        "UX-012"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Feedback latency, not whole task duration."
+    },
+    {
+      "id": "DEV-017",
+      "query": "Frame Pacing",
+      "must_retrieve": [
+        "UX-013"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Frame intervals."
+    },
+    {
+      "id": "DEV-018",
+      "query": "Object Constancy 稳定身份",
+      "must_retrieve": [
+        "UX-017"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Stable visual object identity."
+    },
+    {
+      "id": "DEV-019",
+      "query": "乐观更新失败回滚 optimistic",
+      "must_retrieve": [
+        "UX-019"
+      ],
+      "optional_relevant": [
+        "UX-031"
+      ],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Tentative UI needs rollback."
+    },
+    {
+      "id": "DEV-020",
+      "query": "返回列表恢复滚动位置 Scroll Restoration",
+      "must_retrieve": [
+        "UX-022"
+      ],
+      "optional_relevant": [
+        "UX-021"
+      ],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Navigation restoration distinct from insert anchoring."
+    },
+    {
+      "id": "DEV-021",
+      "query": "Local-first 和 Offline-first",
+      "must_retrieve": [
+        "UX-029",
+        "UX-030"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Two related concepts needed."
+    },
+    {
+      "id": "DEV-022",
+      "query": "Finite State Machine 非法状态转换",
+      "must_retrieve": [
+        "UX-034"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Explicit state transitions."
+    },
+    {
+      "id": "DEV-023",
+      "query": "Direct Manipulation",
+      "must_retrieve": [
+        "UX-035"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Interaction theory."
+    },
+    {
+      "id": "DEV-024",
+      "query": "Cognitive Offloading",
+      "must_retrieve": [
+        "UX-041"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Cognition terminology."
+    },
+    {
+      "id": "DEV-025",
+      "query": "Information Scent",
+      "must_retrieve": [
+        "UX-044"
+      ],
+      "optional_relevant": [
+        "UX-045"
+      ],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Navigation cues."
+    },
+    {
+      "id": "DEV-026",
+      "query": "高级设置按需展开 渐进式披露",
+      "must_retrieve": [
+        "UX-046"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Progressive disclosure."
+    },
+    {
+      "id": "DEV-027",
+      "query": "Change Blindness",
+      "must_retrieve": [
+        "UX-049"
+      ],
+      "optional_relevant": [
+        "UX-050"
+      ],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Visual perception."
+    },
+    {
+      "id": "DEV-028",
+      "query": "Steering Law",
+      "must_retrieve": [
+        "UX-058"
+      ],
+      "optional_relevant": [
+        "UX-057"
+      ],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Constrained movement."
+    },
+    {
+      "id": "DEV-029",
+      "query": "数字跳动 tabular nums",
+      "must_retrieve": [
+        "UX-064"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Tabular figure width."
+    },
+    {
+      "id": "DEV-030",
+      "query": "Dynamic Type text scaling 布局溢出",
+      "must_retrieve": [
+        "UX-066"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Accessible text scaling."
+    },
+    {
+      "id": "DEV-031",
+      "query": "Trust Calibration 不确定性",
+      "must_retrieve": [
+        "UX-070"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "AI uncertainty communication."
+    },
+    {
+      "id": "DEV-032",
+      "query": "mitochondrial oxidative phosphorylation",
+      "must_retrieve": [],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Unrelated biological query."
+    },
+    {
+      "id": "DEV-033",
+      "query": "一元二次方程求根公式",
+      "must_retrieve": [],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Unrelated math query."
+    },
+    {
+      "id": "DEV-034",
+      "query": "pointer capture 与 pointercancel",
+      "must_retrieve": [
+        "UX-005",
+        "UX-006"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [
+        "UX-006"
+      ],
+      "rationale": "Both routing and cancellation."
+    },
+    {
+      "id": "DEV-035",
+      "query": "订单提交超时重试，不能假装成功",
+      "must_retrieve": [
+        "UX-031"
+      ],
+      "optional_relevant": [
+        "UX-019",
+        "UX-034"
+      ],
+      "must_not_retrieve": [],
+      "critical_knowledge": [
+        "UX-031"
+      ],
+      "rationale": "Durable operation identity."
+    },
+    {
+      "id": "DEV-036",
+      "query": "Kerning",
+      "must_retrieve": [
+        "UX-065"
+      ],
+      "optional_relevant": [],
+      "must_not_retrieve": [],
+      "critical_knowledge": [],
+      "rationale": "Exact typography concept."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({headless:true});
+try{
+  const page=await browser.newPage();
+  await page.goto('http://127.0.0.1:8765');
+  const anchor=()=>page.locator('#chat').evaluate(e=>[...e.children].find(n=>n.getBoundingClientRect().bottom>e.getBoundingClientRect().top)?.textContent);
+  const anchorOffset=()=>page.locator('#chat').evaluate(e=>{
+    const top=e.getBoundingClientRect().top;
+    const n=[...e.children].find(n=>n.getBoundingClientRect().bottom>top);
+    return n.getBoundingClientRect().top-top;
+  });
+  const before=await anchor(), offset=await anchorOffset();
+  for(let i=0;i<3;i++){
+    await page.locator('#older').click();
+    assert.equal(await anchor(),before,'history must preserve anchor');
+    assert.ok(Math.abs(await anchorOffset()-offset)<=1,'history anchor offset within 1 CSS px in this demo');
+  }
+  await page.locator('#anchor').uncheck();
+  await page.locator('#older').click();
+  assert.notEqual(await anchor(),before,'bad example must shift anchor');
+  const beforeStream=await page.locator('#chat .msg').count();
+  await page.locator('#stream').click();
+  await page.waitForFunction(n=>document.querySelectorAll('#chat .msg').length>n,beforeStream);
+  await page.locator('#cancel').click();
+  const count=await page.locator('#chat .msg').count();
+  await page.waitForTimeout(350);
+  assert.equal(await page.locator('#chat .msg').count(),count);
+  await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/orders')&&r.request().method()==='POST'),page.locator('#order').click()]);
+  await page.waitForFunction(()=>document.querySelector('#order-state').textContent.includes('#'));
+  const confirmed=await page.locator('#order-state').textContent();
+  await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/orders')&&r.request().method()==='POST'),page.locator('#retry').click()]);
+  await page.waitForFunction(()=>document.querySelector('#order-state').textContent.includes('#'));
+  assert.equal(await page.locator('#order-state').textContent(),confirmed);
+  await page.locator('#idempotent').uncheck();
+  await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/orders')&&r.request().method()==='POST'),page.locator('#retry').click()]);
+  await page.waitForFunction(()=>document.querySelector('#order-state').textContent.includes('#'));
+  assert.notEqual(await page.locator('#order-state').textContent(),confirmed);
+  await page.locator('#idempotent').check();
+  await page.locator('#item').fill('different payload');
+  const newResponse=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/orders')&&r.request().method()==='POST'),page.locator('#order').click()]);
+  assert.equal(newResponse[0].status(),201);
+  assert.equal((await newResponse[0].json()).item,'different payload');
+  await page.waitForFunction(()=>document.querySelector('#order-state').textContent.includes('#'));
+  const handle=page.locator('#handle');
+  const position=()=>handle.evaluate(e=>parseFloat(e.style.left)||0);
+  let rect=await handle.boundingBox();
+  await page.mouse.move(rect.x+20,rect.y+20);
+  await page.mouse.down();await page.mouse.move(rect.x+23,rect.y+20);
+  assert.equal(await position(),0,'small movement below slop');
+  await page.mouse.up();
+  // Synthetic cancellation injected into a real mouse pointer sequence, not real touch hardware.
+  await handle.evaluate(e=>e.addEventListener('pointerdown',ev=>{e.dataset.pointerId=ev.pointerId;},{once:true}));
+  rect=await handle.boundingBox();
+  await page.mouse.move(rect.x+20,rect.y+20);await page.mouse.down();
+  await page.mouse.move(rect.x+60,rect.y+20);
+  assert.ok(await position()>0);
+  await handle.dispatchEvent('pointercancel',{pointerId:Number(await handle.getAttribute('data-pointer-id')),pointerType:'mouse'});
+  assert.equal(await position(),0,'cancel restores original position');
+  await page.mouse.up();
+  rect=await handle.boundingBox();
+  await page.mouse.move(rect.x+20,rect.y+20);
+  await page.mouse.down();
+  await page.mouse.move(rect.x+170,rect.y+100);
+  await page.mouse.up();
+  assert.ok(parseFloat(await handle.evaluate(e=>e.style.left))>=100);
+  const x=await handle.evaluate(e=>parseFloat(e.style.left));
+  await handle.focus();await page.keyboard.press('ArrowLeft');
+  assert.equal(await handle.evaluate(e=>parseFloat(e.style.left)),x-10);
+  console.log('Browser checks passed: anchor, negative anchor, cancel, order replay/negative, capture, keyboard');
+}finally{await browser.close();}

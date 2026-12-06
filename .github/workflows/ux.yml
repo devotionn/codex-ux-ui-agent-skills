@@ -1,0 +1,50 @@
+name: UX engineering checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  registry-and-playground:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'jsonschema>=4.23,<5'
+      - run: python scripts/ux.py validate
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/ux.py index > /tmp/index.md && diff -u docs/UX-KNOWLEDGE-INDEX.md /tmp/index.md
+      - run: python scripts/ux_metrics.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/order-state.test.mjs
+      - run: npm install --no-save --package-lock=false playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          UX_ORDER_DB=/tmp/ux-orders-${{ github.run_id }}-${{ github.run_attempt }}.sqlite3 python playground/server.py > /tmp/ux-server.log 2>&1 &
+          for i in {1..30}; do
+            curl -fsS http://127.0.0.1:8765/ >/dev/null && break
+            sleep 1
+          done
+          node tests/browser.mjs
+      - name: Frozen baseline versus candidate order oracle
+        run: |
+          set -euo pipefail
+          node evals/agent/order-oracle.mjs http://127.0.0.1:8765
+          baseline=54265c2fd95e8558cf6bd5b77eddf2709e2b4ca9
+          git fetch --depth=1 origin "$baseline"
+          olddir="$(mktemp -d)"
+          git archive "$baseline" | tar -x -C "$olddir"
+          (cd "$olddir" && exec python -c 'from playground.server import serve; serve(8766)') > /tmp/ux-baseline.log 2>&1 &
+          oldpid=$!
+          trap 'kill "$oldpid" 2>/dev/null || true; rm -rf "$olddir"' EXIT
+          for i in {1..30}; do
+            curl -fsS http://127.0.0.1:8766/ >/dev/null && break
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8766/ >/dev/null
+          node evals/agent/order-oracle.mjs http://127.0.0.1:8766 --expect-regression

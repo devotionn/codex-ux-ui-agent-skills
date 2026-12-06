@@ -1,0 +1,158 @@
+[
+  {
+    "id": "PAT-001",
+    "name": "Scroll Anchoring",
+    "knowledge_ids": [
+      "UX-021",
+      "UX-020",
+      "UX-017"
+    ],
+    "problem": "Prepending history shifts the visible reading target.",
+    "applicable": "Scrollable chat history; synchronous fixed-size insertions.",
+    "not_applicable": "Navigation restoration or virtualized variable-height lists without additional logic.",
+    "states": [
+      "reading",
+      "loading"
+    ],
+    "transitions": [
+      "reading -> loading",
+      "loading -> reading"
+    ],
+    "failure": "Synchronous prepend demo only; failed fetch and asynchronous resizing are not implemented.",
+    "accessibility": "Keep keyboard focus; avoid forcibly following stream when reading older content.",
+    "acceptance": "Same visible reading anchor and relative pixel offset after multiple synchronous prepends; broken mode shifts it.",
+    "implementation": "playground/app.js",
+    "test": "tests/browser.mjs",
+    "maturity": "prototype",
+    "initial_state": "reading",
+    "primary_knowledge_ids": [
+      "UX-021"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "checks": [
+      {
+        "path": "tests/browser.mjs",
+        "marker": "history anchor offset"
+      }
+    ],
+    "implementation_paths": [
+      "playground/app.js"
+    ]
+  },
+  {
+    "id": "PAT-002",
+    "name": "Idempotent Submission",
+    "knowledge_ids": [
+      "UX-031",
+      "UX-032",
+      "UX-034"
+    ],
+    "problem": "Retries and concurrent requests may create duplicate orders.",
+    "applicable": "Local single logical operation with immutable payload/key and SQLite transactional storage.",
+    "not_applicable": "Distributed production, real payment, or multi-host order services.",
+    "states": [
+      "idle",
+      "editing",
+      "pending",
+      "confirmed",
+      "unknown",
+      "failed"
+    ],
+    "transitions": [
+      "idle -> editing",
+      "idle -> pending",
+      "editing -> pending",
+      "pending -> confirmed",
+      "pending -> unknown",
+      "pending -> failed",
+      "unknown -> pending",
+      "failed -> pending",
+      "confirmed -> pending",
+      "confirmed -> editing",
+      "failed -> editing"
+    ],
+    "failure": "Unknown blocks new operations; retry original key and payload; conflicting payload returns 409.",
+    "accessibility": "Announce actual confirmation via status text; never imply server success while pending.",
+    "acceptance": "Same-key concurrent SQLite requests produce exactly one row; changed payload with same key returns 409; a new operation uses a new key.",
+    "implementation": "playground/server.py",
+    "test": "tests/test_orders.py",
+    "maturity": "prototype",
+    "initial_state": "idle",
+    "primary_knowledge_ids": [
+      "UX-031"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "checks": [
+      {
+        "path": "tests/test_orders.py",
+        "marker": "test_replay_and_conflict"
+      },
+      {
+        "path": "tests/test_orders.py",
+        "marker": "test_concurrent"
+      },
+      {
+        "path": "tests/order-state.test.mjs",
+        "marker": "confirmed operation is not resubmitted"
+      }
+    ],
+    "implementation_paths": [
+      "playground/server.py",
+      "playground/order-state.mjs",
+      "playground/app.js"
+    ]
+  },
+  {
+    "id": "PAT-003",
+    "name": "Pointer Capture Dragging",
+    "knowledge_ids": [
+      "UX-005",
+      "UX-006"
+    ],
+    "problem": "Pointer exits the draggable element before release.",
+    "applicable": "Pointer-driven single-handle drag with keyboard fallback.",
+    "not_applicable": "Multi-touch gestures, complex drag-and-drop or cross-window movement without extra handling.",
+    "states": [
+      "idle",
+      "tracking",
+      "dragging"
+    ],
+    "transitions": [
+      "idle -> tracking",
+      "tracking -> dragging",
+      "tracking -> idle",
+      "dragging -> idle"
+    ],
+    "failure": "Pointer cancel or unexpected capture loss restores original position and clears active pointer; component unmount and real touch hardware remain unverified.",
+    "accessibility": "Left/right keyboard alternative; visible focus.",
+    "acceptance": "Mouse drag beyond handle continues with capture; small movement does not drag; synthetic cancellation restores position; keyboard can move handle.",
+    "implementation": "playground/app.js",
+    "test": "tests/browser.mjs",
+    "maturity": "prototype",
+    "initial_state": "idle",
+    "primary_knowledge_ids": [
+      "UX-005",
+      "UX-006"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "checks": [
+      {
+        "path": "tests/browser.mjs",
+        "marker": "cancel restores original position"
+      },
+      {
+        "path": "tests/browser.mjs",
+        "marker": "small movement below slop"
+      }
+    ],
+    "implementation_paths": [
+      "playground/app.js"
+    ]
+  }
+]
