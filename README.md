@@ -97,3 +97,8 @@ python scripts/ux.py anki > ux-cards.tsv
 
 [审计与 ADR](docs/UX-ENGINEERING-AUDIT.md) · [知识索引](docs/UX-KNOWLEDGE-INDEX.md)。
 检索仅提供候选知识，不能替代设计判断或浏览器验证。来源部分核验；无真实 Agent 对照实验结果。
+
+### 交互实验台
+
+`python playground/server.py` 后访问 http://127.0.0.1:8765/ 。
+Chat（锚定/取消）、Order（真实本地 HTTP 服务、进程内幂等）、Drag（捕获/键盘）为最小可运行样例。订单服务不是生产服务：无持久化、认证、支付或真实业务数据。未覆盖所有目标边界；浏览器、触摸设备、辅助技术及性能结果以真实测试记录为准。
