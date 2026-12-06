@@ -1,0 +1,61 @@
+[
+  {
+    "query": "聊天加载历史消息导致阅读位置跳动",
+    "expected": [
+      "UX-021",
+      "UX-020"
+    ]
+  },
+  {
+    "query": "从商品详情返回列表没有恢复滚动位置",
+    "expected": [
+      "UX-022"
+    ]
+  },
+  {
+    "query": "提交订单网络超时重试产生重复订单",
+    "expected": [
+      "UX-031"
+    ]
+  },
+  {
+    "query": "drag outside element loses pointer capture",
+    "expected": [
+      "UX-005"
+    ]
+  },
+  {
+    "query": "弹窗焦点跑到背景，键盘焦点错误",
+    "expected": [
+      "UX-025"
+    ]
+  },
+  {
+    "query": "快速切换查询后迟到响应覆盖结果",
+    "expected": [
+      "UX-032"
+    ]
+  },
+  {
+    "query": "刷新页面后未提交草稿丢失",
+    "expected": [
+      "UX-023"
+    ]
+  },
+  {
+    "query": "要求高风险操作人工审批",
+    "expected": [
+      "UX-069"
+    ]
+  },
+  {
+    "query": "动态字体放大时布局溢出",
+    "expected": [
+      "UX-066"
+    ]
+  },
+  {
+    "query": "quasar astrophysics",
+    "expected": []
+  }
+]
