@@ -100,15 +100,28 @@ def main():
     s = sub.add_parser("search")
     s.add_argument("query")
     s.add_argument("--k", type=int, default=4, choices=range(1,11))
+    resolve_parser = sub.add_parser("resolve")
+    resolve_parser.add_argument("query")
+    resolve_parser.add_argument("--platform",choices=["web","ios","android","unknown"],default="unknown")
+    resolve_parser.add_argument("--id",action="append",dest="selected")
+    resolve_parser.add_argument("--k",type=int,default=4,choices=range(1,11))
     sub.add_parser("validate")
     sub.add_parser("index")
     sub.add_parser("anki")
     args = parser.parse_args()
     if args.command == "search":
         print(json.dumps(search(args.query,k=args.k), ensure_ascii=False, indent=2))
-    elif args.command == "validate":
-        validate(load())
-        print("70 stable IDs validated")
+    elif args.command in ("validate","resolve"):
+        from ux_patterns import validate_patterns, resolve
+        records=load()
+        patterns=json.loads((ROOT/"patterns/registry.json").read_text(encoding="utf-8"))
+        validate(records)
+        validate_patterns(patterns,records,ROOT)
+        if args.command=="validate":
+            print(f"{len(records)} knowledge IDs and {len(patterns)} patterns validated")
+        else:
+            selected=list(dict.fromkeys(args.selected or [r["id"] for r in search(args.query,records,k=args.k)]))
+            print(json.dumps(resolve(records,patterns,selected,args.platform),ensure_ascii=False,indent=2))
     elif args.command == "index":
         print(index(load()), end="")
     else:

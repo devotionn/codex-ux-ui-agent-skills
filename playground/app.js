@@ -84,13 +84,31 @@ $("cancel-order").onclick=()=>{
 };
 renderOrder();
 const handle=$("handle"), track=$("track");
-let active=null, x=0, start=0, original=0;
+let active=null, x=0, start=0, original=0, dragging=false;
+const slop=6; // Local teaching threshold in CSS pixels; not a target-size guideline.
 function move(value){x=Math.max(0,Math.min(track.clientWidth-handle.offsetWidth,value));handle.style.left=x+"px";$("drag-state").textContent="位置 "+Math.round(x);}
-handle.onpointerdown=e=>{if(active!==null||e.button!==0)return;active=e.pointerId;start=e.clientX;original=x;if($("capture").checked)handle.setPointerCapture(e.pointerId);};
-handle.onpointermove=e=>{if(active===e.pointerId)move(original+e.clientX-start);};
-handle.onpointerup=e=>{if(active===e.pointerId)active=null;};
-handle.onpointercancel=e=>{if(active===e.pointerId){active=null;move(original);}};
-handle.onlostpointercapture=()=>{active=null;};
-window.addEventListener("pointerup",e=>{if(active===e.pointerId)active=null;});
-window.addEventListener("pointercancel",e=>{if(active===e.pointerId){active=null;move(original);}});
-handle.onkeydown=e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();move(x+(e.key==="ArrowRight"?10:-10));}};
+function finish(id,cancelled){
+  if(active!==id)return;
+  active=null;dragging=false;
+  if(cancelled)move(original);
+}
+handle.onpointerdown=e=>{
+  if(active!==null||e.button!==0)return;
+  active=e.pointerId;start=e.clientX;original=x;dragging=false;
+  if($("capture").checked)handle.setPointerCapture(e.pointerId);
+};
+handle.onpointermove=e=>{
+  if(active!==e.pointerId)return;
+  const delta=e.clientX-start;
+  if(!dragging && Math.abs(delta)<slop)return;
+  dragging=true;move(original+delta);
+};
+handle.onpointerup=e=>finish(e.pointerId,false);
+handle.onpointercancel=e=>finish(e.pointerId,true);
+handle.onlostpointercapture=e=>finish(e.pointerId,true);
+window.addEventListener("pointerup",e=>finish(e.pointerId,false));
+window.addEventListener("pointercancel",e=>finish(e.pointerId,true));
+handle.onkeydown=e=>{
+  if(active!==null)return;
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();move(x+(e.key==="ArrowRight"?10:-10));}
+};

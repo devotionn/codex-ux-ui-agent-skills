@@ -11,3 +11,7 @@
 ## Order v1.1
 
 SQLite uses a unique operation key and a transaction; the default database is outside the served directory. UX_ORDER_DB overrides the path. Tests use temporary databases and independent SELECT queries. The client retains one operation; refresh of pending becomes unknown, and unknown blocks new operation until retry resolves it. An unchecked idempotency switch deliberately creates incorrect retries for teaching. Direct caller response discard is not real network injection; browser abort, server restart as a process, storage failure, multi-device and distributed behavior need further validation.
+
+## Chat/drag v1.1 partial coverage
+
+Browser tests check three sequential prepends and anchor offset tolerance of 1 CSS px in this fixture, not an industry threshold. Drag uses a local 6 CSS px movement threshold and cancels active state on pointer cancellation or unexpected capture loss; synthetic cancel in a mouse sequence is not hardware verification. Async images, navigation restoration, real streaming, nested touch scrolling, unmount and cross-browser coverage are not claimed. Pattern checks validate test markers structurally; only actual CI can establish execution.

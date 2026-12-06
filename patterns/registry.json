@@ -12,18 +12,34 @@
     "not_applicable": "Navigation restoration or virtualized variable-height lists without additional logic.",
     "states": [
       "reading",
-      "loading",
-      "reading"
+      "loading"
     ],
     "transitions": [
-      "reading -> loading -> reading"
+      "reading -> loading",
+      "loading -> reading"
     ],
-    "failure": "Preserve anchor on failed fetch; async resize requires further implementation.",
+    "failure": "Synchronous prepend demo only; failed fetch and asynchronous resizing are not implemented.",
     "accessibility": "Keep keyboard focus; avoid forcibly following stream when reading older content.",
-    "acceptance": "Same visible reading anchor after prepend; deliberately broken mode shifts it.",
+    "acceptance": "Same visible reading anchor and relative pixel offset after multiple synchronous prepends; broken mode shifts it.",
     "implementation": "playground/app.js",
     "test": "tests/browser.mjs",
-    "maturity": "prototype"
+    "maturity": "prototype",
+    "initial_state": "reading",
+    "primary_knowledge_ids": [
+      "UX-021"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "checks": [
+      {
+        "path": "tests/browser.mjs",
+        "marker": "history anchor offset"
+      }
+    ],
+    "implementation_paths": [
+      "playground/app.js"
+    ]
   },
   {
     "id": "PAT-002",
@@ -62,7 +78,33 @@
     "acceptance": "Same-key concurrent SQLite requests produce exactly one row; changed payload with same key returns 409; a new operation uses a new key.",
     "implementation": "playground/server.py",
     "test": "tests/test_orders.py",
-    "maturity": "prototype"
+    "maturity": "prototype",
+    "initial_state": "idle",
+    "primary_knowledge_ids": [
+      "UX-031"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "checks": [
+      {
+        "path": "tests/test_orders.py",
+        "marker": "test_replay_and_conflict"
+      },
+      {
+        "path": "tests/test_orders.py",
+        "marker": "test_concurrent"
+      },
+      {
+        "path": "tests/order-state.test.mjs",
+        "marker": "confirmed operation is not resubmitted"
+      }
+    ],
+    "implementation_paths": [
+      "playground/server.py",
+      "playground/order-state.mjs",
+      "playground/app.js"
+    ]
   },
   {
     "id": "PAT-003",
@@ -76,17 +118,41 @@
     "not_applicable": "Multi-touch gestures, complex drag-and-drop or cross-window movement without extra handling.",
     "states": [
       "idle",
+      "tracking",
       "dragging"
     ],
     "transitions": [
-      "idle -> dragging",
+      "idle -> tracking",
+      "tracking -> dragging",
+      "tracking -> idle",
       "dragging -> idle"
     ],
-    "failure": "Cancel resets position; pointer release ends drag.",
+    "failure": "Pointer cancel or unexpected capture loss restores original position and clears active pointer; component unmount and real touch hardware remain unverified.",
     "accessibility": "Left/right keyboard alternative; visible focus.",
-    "acceptance": "Mouse drag beyond handle continues; keyboard can move handle.",
+    "acceptance": "Mouse drag beyond handle continues with capture; small movement does not drag; synthetic cancellation restores position; keyboard can move handle.",
     "implementation": "playground/app.js",
     "test": "tests/browser.mjs",
-    "maturity": "prototype"
+    "maturity": "prototype",
+    "initial_state": "idle",
+    "primary_knowledge_ids": [
+      "UX-005",
+      "UX-006"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "checks": [
+      {
+        "path": "tests/browser.mjs",
+        "marker": "cancel restores original position"
+      },
+      {
+        "path": "tests/browser.mjs",
+        "marker": "small movement below slop"
+      }
+    ],
+    "implementation_paths": [
+      "playground/app.js"
+    ]
   }
 ]
