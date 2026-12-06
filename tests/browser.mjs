@@ -19,8 +19,9 @@ try{
   await page.locator('#anchor').uncheck();
   await page.locator('#older').click();
   assert.notEqual(await anchor(),before,'bad example must shift anchor');
+  const beforeStream=await page.locator('#chat .msg').count();
   await page.locator('#stream').click();
-  await page.waitForFunction(()=>document.querySelectorAll('#chat .msg').length>32);
+  await page.waitForFunction(n=>document.querySelectorAll('#chat .msg').length>n,beforeStream);
   await page.locator('#cancel').click();
   const count=await page.locator('#chat .msg').count();
   await page.waitForTimeout(350);

@@ -25,3 +25,7 @@ Baseline: aaf151655cd53e017c5493630b11e9bd5201795d。源码与 Git 历史检查�
 ## 验证边界
 本轮基线审计读取 main、PR #1 树及近期历史；未运行上游测试。
 CI 应在本分支运行后记录真实结果。检索 golden 为开发集，不是独立盲评。
+
+## v1.1 incremental checkpoint
+
+Source registry retains 70 IDs, 8 partial source verifications, 62 pending and 0 complete. Source verification is distinct from implementation maturity. Development v1.1 contains 36 scenarios; no independent held-out data. Reported gate success is not a generalization claim; forbidden labels require further real coverage. Order uses SQLite and an explicit operation state machine; deterministic browser oracle compares frozen original source with candidate. Chat and drag remain partial teaching prototypes, not production or real-device certification. Live Agent session Not Run; see evals/agent/task-002.md. Private external contract not copied; compatibility has not been verified. No main or PR #1 merge. Further source research, independent evaluation, async and device scenarios, accessibility/performance and learning work remain open.

@@ -31,3 +31,20 @@ jobs:
             sleep 1
           done
           node tests/browser.mjs
+      - name: Frozen baseline versus candidate order oracle
+        run: |
+          set -euo pipefail
+          node evals/agent/order-oracle.mjs http://127.0.0.1:8765
+          baseline=54265c2fd95e8558cf6bd5b77eddf2709e2b4ca9
+          git fetch --depth=1 origin "$baseline"
+          olddir="$(mktemp -d)"
+          git archive "$baseline" | tar -x -C "$olddir"
+          (cd "$olddir" && exec python -c 'from playground.server import serve; serve(8766)') > /tmp/ux-baseline.log 2>&1 &
+          oldpid=$!
+          trap 'kill "$oldpid" 2>/dev/null || true; rm -rf "$olddir"' EXIT
+          for i in {1..30}; do
+            curl -fsS http://127.0.0.1:8766/ >/dev/null && break
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8766/ >/dev/null
+          node evals/agent/order-oracle.mjs http://127.0.0.1:8766 --expect-regression
