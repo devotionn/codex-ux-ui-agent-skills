@@ -12,10 +12,40 @@
       "touch threshold"
     ],
     "related_concepts": [],
-    "source_references": [],
-    "source_verification_status": "pending",
+    "source_references": [
+      {
+        "title": "ViewConfiguration",
+        "organization": "Android Developers",
+        "url": "https://developer.android.com/reference/android/view/ViewConfiguration#getScaledTouchSlop()",
+        "claim": "Android exposes a movement threshold in pixels before treating touch as scrolling.",
+        "kind": "reference",
+        "checked_on": "2026-12-07",
+        "claim_id": "UX-001-C01",
+        "scope": "platform_behavior",
+        "location": "getScaledTouchSlop()",
+        "source_version": "Living API reference; checked 2026-12-07",
+        "limitations": "Android-specific threshold; not a universal CSS pixel value or target size.",
+        "verification_status": "supported"
+      },
+      {
+        "title": "WCAG 2.2",
+        "organization": "W3C",
+        "url": "https://www.w3.org/TR/2023/REC-WCAG22-20231005/#target-size-minimum",
+        "claim": "Target Size (Minimum) addresses pointer target dimensions and exceptions rather than gesture travel.",
+        "kind": "standard",
+        "checked_on": "2026-12-07",
+        "claim_id": "UX-001-C02",
+        "scope": "definition",
+        "location": "SC 2.5.8 Target Size (Minimum)",
+        "source_version": "W3C Recommendation 2023-10-05",
+        "limitations": "Does not prescribe touch slop; evaluate exceptions separately.",
+        "verification_status": "supported"
+      }
+    ],
+    "source_verification_status": "partially_verified",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-002",
@@ -32,7 +62,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-003",
@@ -46,7 +77,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-004",
@@ -63,7 +95,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-005",
@@ -90,12 +123,19 @@
         "url": "https://www.w3.org/TR/pointerevents2/",
         "claim": "Pointer capture retargets events; pointerup/pointercancel releases capture.",
         "kind": "standard",
-        "checked_on": "2026-12-07"
+        "checked_on": "2026-12-07",
+        "claim_id": "UX-005-C01",
+        "scope": "platform_behavior",
+        "location": "Pointer capture; implicit release",
+        "source_version": "Pointer Events Level 2, 2019",
+        "limitations": "No proof of application cleanup or hardware behavior.",
+        "verification_status": "supported"
       }
     ],
     "source_verification_status": "partially_verified",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-006",
@@ -122,7 +162,13 @@
         "url": "https://www.w3.org/TR/pointerevents2/",
         "claim": "pointercancel terminates the pointer stream and releases capture.",
         "kind": "standard",
-        "checked_on": "2026-12-07"
+        "checked_on": "2026-12-07",
+        "claim_id": "UX-006-C01",
+        "scope": "platform_behavior",
+        "location": "pointercancel; implicit release",
+        "source_version": "Pointer Events Level 2, 2019",
+        "limitations": "DOM behavior only.",
+        "verification_status": "supported"
       },
       {
         "title": "Understanding SC 2.5.2 Pointer Cancellation",
@@ -130,12 +176,19 @@
         "url": "https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html",
         "claim": "WCAG cancellation concerns activation and is distinct from the DOM event.",
         "kind": "guidance",
-        "checked_on": "2026-12-07"
+        "checked_on": "2026-12-07",
+        "claim_id": "UX-006-C02",
+        "scope": "design_recommendation",
+        "location": "SC 2.5.2 Pointer Cancellation",
+        "source_version": "WCAG 2.2 Understanding (non-normative)",
+        "limitations": "Accessibility guidance, not DOM cancellation or application conformance.",
+        "verification_status": "supported"
       }
     ],
     "source_verification_status": "partially_verified",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-007",
@@ -149,7 +202,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-008",
@@ -163,7 +217,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-009",
@@ -177,7 +232,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-010",
@@ -191,7 +247,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-011",
@@ -205,7 +262,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-012",
@@ -222,7 +280,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-013",
@@ -236,7 +295,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-014",
@@ -250,7 +310,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-015",
@@ -268,7 +329,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-016",
@@ -282,7 +344,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-017",
@@ -303,7 +366,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-018",
@@ -317,7 +381,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-019",
@@ -340,7 +405,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-020",
@@ -364,7 +430,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-021",
@@ -393,12 +460,19 @@
         "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll_anchoring",
         "claim": "Anchor movement drives scroll adjustment to reduce content shifts.",
         "kind": "reference",
-        "checked_on": "2026-12-07"
+        "checked_on": "2026-12-07",
+        "claim_id": "UX-021-C01",
+        "scope": "platform_behavior",
+        "location": "Overview; anchor node and adjustments",
+        "source_version": "Living MDN reference",
+        "limitations": "Browser anchoring is not the custom demo's implementation.",
+        "verification_status": "supported"
       }
     ],
     "source_verification_status": "partially_verified",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-022",
@@ -419,10 +493,26 @@
       "UX-023",
       "UX-024"
     ],
-    "source_references": [],
-    "source_verification_status": "pending",
+    "source_references": [
+      {
+        "title": "HTML Standard",
+        "organization": "WHATWG",
+        "url": "https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-history-scroll-restoration",
+        "claim": "History scroll restoration can be controlled with auto or manual modes.",
+        "kind": "standard",
+        "checked_on": "2026-12-07",
+        "claim_id": "UX-022-C01",
+        "scope": "platform_behavior",
+        "location": "History interface; scrollRestoration",
+        "source_version": "Living Standard; checked 2026-12-07",
+        "limitations": "Does not ensure application-level restoration after changed data or virtualization.",
+        "verification_status": "supported"
+      }
+    ],
+    "source_verification_status": "partially_verified",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-023",
@@ -446,7 +536,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-024",
@@ -464,7 +555,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-025",
@@ -486,7 +578,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-026",
@@ -503,7 +596,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-027",
@@ -520,7 +614,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-028",
@@ -534,7 +629,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-029",
@@ -548,7 +644,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-030",
@@ -562,7 +659,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-031",
@@ -588,7 +686,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-032",
@@ -613,7 +712,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-033",
@@ -627,7 +727,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-034",
@@ -649,7 +750,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-035",
@@ -663,7 +765,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-036",
@@ -677,7 +780,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-037",
@@ -694,7 +798,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-038",
@@ -708,7 +813,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-039",
@@ -722,7 +828,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-040",
@@ -736,7 +843,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-041",
@@ -750,7 +858,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-042",
@@ -764,7 +873,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-043",
@@ -778,7 +888,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-044",
@@ -792,7 +903,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-045",
@@ -806,7 +918,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-046",
@@ -823,7 +936,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-047",
@@ -837,7 +951,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-048",
@@ -851,7 +966,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-049",
@@ -865,7 +981,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-050",
@@ -879,7 +996,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-051",
@@ -893,7 +1011,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-052",
@@ -907,7 +1026,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-053",
@@ -921,7 +1041,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-054",
@@ -935,7 +1056,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-055",
@@ -949,7 +1071,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-056",
@@ -963,7 +1086,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-057",
@@ -977,7 +1101,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-058",
@@ -991,7 +1116,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-059",
@@ -1005,7 +1131,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-060",
@@ -1019,7 +1146,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-061",
@@ -1033,10 +1161,26 @@
       "font optical sizing"
     ],
     "related_concepts": [],
-    "source_references": [],
-    "source_verification_status": "pending",
+    "source_references": [
+      {
+        "title": "CSS Fonts Module Level 4",
+        "organization": "CSSWG / W3C",
+        "url": "https://www.w3.org/TR/2026/WD-css-fonts-4-20261104/",
+        "claim": "Font optical sizing may choose an optical-size variation based on text size; variable fonts can expose opsz.",
+        "kind": "reference",
+        "checked_on": "2026-12-07",
+        "claim_id": "UX-061-C01",
+        "scope": "platform_behavior",
+        "location": "8.1 font-optical-sizing",
+        "source_version": "Working Draft 2026-11-04",
+        "limitations": "Draft; requires compatible font and does not guarantee a particular design.",
+        "verification_status": "supported"
+      }
+    ],
+    "source_verification_status": "partially_verified",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-062",
@@ -1050,7 +1194,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-063",
@@ -1064,7 +1209,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-064",
@@ -1086,12 +1232,19 @@
         "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric",
         "claim": "tabular-nums requests equal-width numeral glyphs where supported.",
         "kind": "reference",
-        "checked_on": "2026-12-07"
+        "checked_on": "2026-12-07",
+        "claim_id": "UX-064-C01",
+        "scope": "platform_behavior",
+        "location": "tabular-nums",
+        "source_version": "Living MDN reference",
+        "limitations": "Requires font support; not a guarantee against all layout shifts.",
+        "verification_status": "supported"
       }
     ],
     "source_verification_status": "partially_verified",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-065",
@@ -1102,10 +1255,26 @@
     "acceptance_criteria": "区别 tracking；检查字体特性与中英文混排",
     "aliases": [],
     "related_concepts": [],
-    "source_references": [],
-    "source_verification_status": "pending",
+    "source_references": [
+      {
+        "title": "CSS Fonts Module Level 4",
+        "organization": "CSSWG / W3C",
+        "url": "https://www.w3.org/TR/2026/WD-css-fonts-4-20261104/",
+        "claim": "Kerning changes spacing contextually between glyphs; font-kerning controls font-provided metric kerning.",
+        "kind": "reference",
+        "checked_on": "2026-12-07",
+        "claim_id": "UX-065-C01",
+        "scope": "definition",
+        "location": "6.3 font-kerning",
+        "source_version": "Working Draft 2026-11-04",
+        "limitations": "Does not prescribe general tracking or letter-spacing.",
+        "verification_status": "supported"
+      }
+    ],
+    "source_verification_status": "partially_verified",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-066",
@@ -1124,7 +1293,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-067",
@@ -1138,7 +1308,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-068",
@@ -1158,7 +1329,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-069",
@@ -1180,7 +1352,8 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   },
   {
     "id": "UX-070",
@@ -1202,6 +1375,7 @@
     "source_references": [],
     "source_verification_status": "pending",
     "maturity": "L1",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "implementation_status": "conceptual"
   }
 ]

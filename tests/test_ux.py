@@ -26,6 +26,53 @@ class RegistryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ux.validate(self.rows)
 
+    def test_missing_baseline(self):
+        from jsonschema import ValidationError
+        self.rows.pop()
+        with self.assertRaises((ValueError, ValidationError)):
+            ux.validate(self.rows)
+
+    def test_blank_and_invalid_date(self):
+        from jsonschema import ValidationError
+        for field, value in (("name_en", "  "), ("id", "UX-000")):
+            rows = copy.deepcopy(self.rows)
+            rows[0][field] = value
+            with self.assertRaises(ValidationError):
+                ux.validate(rows)
+        rows = copy.deepcopy(self.rows)
+        rows[0]["source_references"][0]["checked_on"] = "2026-02-30"
+        with self.assertRaises(ValidationError):
+            ux.validate(rows)
+
+    def test_self_relation_and_alias_collision(self):
+        rows = copy.deepcopy(self.rows)
+        rows[0]["related_concepts"] = [rows[0]["id"]]
+        with self.assertRaises(ValueError):
+            ux.validate(rows)
+        rows = copy.deepcopy(self.rows)
+        rows[1]["aliases"].append(rows[0]["name_en"].upper())
+        with self.assertRaises(ValueError):
+            ux.validate(rows)
+
+    def test_verified_requires_statement_coverage(self):
+        rows = copy.deepcopy(self.rows)
+        row = rows[0]
+        row["source_verification_status"] = "verified"
+        with self.assertRaises(ValueError):
+            ux.validate(rows)
+        # Synthetic fixture demonstrates the structural transition, not actual research.
+        row["source_references"] = []
+        for i, (scope, field) in enumerate((("definition", "definition"), ("design_recommendation", "acceptance_criteria")), 1):
+            row["source_references"].append(dict(title="Fixture", organization="Fixture",
+                url="https://example.com/fixture", claim="synthetic", kind="reference",
+                checked_on="2026-12-07", claim_id=f"UX-001-C{i:02}", scope=scope,
+                location="fixture section", source_version="fixture v1",
+                limitations="synthetic only", verification_status="supported", supported_text=row[field]))
+        ux.validate(rows)
+        row["definition"] += " altered"
+        with self.assertRaises(ValueError):
+            ux.validate(rows)
+
     def test_exact(self):
         self.assertEqual(ux.search("UX-021")[0]["id"], "UX-021")
         self.assertEqual(ux.search("Scroll Restoration")[0]["id"], "UX-022")

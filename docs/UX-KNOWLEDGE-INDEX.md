@@ -2,7 +2,7 @@
 
 | ID | 中文 | English | Domain | Source |
 |---|---|---|---|---|
-| UX-001 | 触摸容差 | Touch Slop | input | pending |
+| UX-001 | 触摸容差 | Touch Slop | input | partially_verified |
 | UX-002 | 滞回机制 | Hysteresis | input | pending |
 | UX-003 | 输入缓冲 | Input Buffering | input | pending |
 | UX-004 | 手势消歧 | Gesture Disambiguation | input | pending |
@@ -23,7 +23,7 @@
 | UX-019 | 乐观更新 | Optimistic Update | motion | pending |
 | UX-020 | 渐进式渲染 | Progressive Rendering | motion | pending |
 | UX-021 | 滚动锚定 | Scroll Anchoring | continuity | partially_verified |
-| UX-022 | 滚动位置恢复 | Scroll Restoration | continuity | pending |
+| UX-022 | 滚动位置恢复 | Scroll Restoration | continuity | partially_verified |
 | UX-023 | 状态持久化 | State Persistence | continuity | pending |
 | UX-024 | 状态恢复 | State Restoration | continuity | pending |
 | UX-025 | 焦点管理 | Focus Management | continuity | pending |
@@ -62,11 +62,11 @@
 | UX-058 | 导引定律 | Steering Law | ergonomics | pending |
 | UX-059 | 光学对齐 | Optical Alignment | typography | pending |
 | UX-060 | 光学居中 | Optical Centering | typography | pending |
-| UX-061 | 光学尺寸 | Optical Size | typography | pending |
+| UX-061 | 光学尺寸 | Optical Size | typography | partially_verified |
 | UX-062 | 字形超调 | Overshoot | typography | pending |
 | UX-063 | 基线对齐 | Baseline Alignment | typography | pending |
 | UX-064 | 等宽数字 | Tabular Numerals | typography | partially_verified |
-| UX-065 | 字偶间距 | Kerning | typography | pending |
+| UX-065 | 字偶间距 | Kerning | typography | partially_verified |
 | UX-066 | 动态字号 | Dynamic Type / Text Scaling | accessibility | pending |
 | UX-067 | 情境性能力受限 | Situational Impairment | accessibility | pending |
 | UX-068 | 混合主动性交互 | Mixed-Initiative Interaction | ai | pending |

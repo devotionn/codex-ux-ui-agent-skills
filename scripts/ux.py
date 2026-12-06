@@ -45,18 +45,49 @@ def search(query, records=None, k=4):
     return [dict(row, retrieval_score=score) for score, row in hits[:k]]
 
 def validate(records):
-    from jsonschema import Draft202012Validator
+    from jsonschema import Draft202012Validator, FormatChecker
+    from urllib.parse import urlsplit
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
-    Draft202012Validator(schema).validate(records)
+    Draft202012Validator(schema, format_checker=FormatChecker()).validate(records)
     ids = [r["id"] for r in records]
-    if sorted(ids) != [f"UX-{n:03}" for n in range(1, 71)]:
-        raise ValueError("IDs must cover UX-001..UX-070 exactly once")
+    required = {f"UX-{n:03}" for n in range(1, 71)}
+    if len(ids) != len(set(ids)) or not required <= set(ids):
+        raise ValueError("baseline UX-001..UX-070 must exist exactly once")
+    owners = {}
     for row in records:
-        if row["id"] in row["related_concepts"] or not set(row["related_concepts"]) <= set(ids):
-            raise ValueError("invalid relation: " + row["id"])
+        rid = row["id"]
+        if rid in row["related_concepts"] or not set(row["related_concepts"]) <= set(ids):
+            raise ValueError("invalid relation: " + rid)
+        aliases = [normalize(a.strip()) for a in row["aliases"]]
+        if len(aliases) != len(set(aliases)):
+            raise ValueError("normalized duplicate alias: " + rid)
+        for term in set(aliases + [normalize(row[k].strip()) for k in ("name_en", "name_zh")]):
+            owners.setdefault(term, []).append(row)
+        evidence = row["source_references"]
+        claim_ids = [s.get("claim_id") for s in evidence if s.get("claim_id")]
+        if len(claim_ids) != len(set(claim_ids)):
+            raise ValueError("duplicate claim ID: " + rid)
+        for s in evidence:
+            if not urlsplit(s["url"]).hostname:
+                raise ValueError("invalid source URL: " + rid)
+            if s.get("claim_id") and not s["claim_id"].startswith(rid + "-C"):
+                raise ValueError("claim ID owner mismatch: " + rid)
         if row["source_verification_status"] == "verified":
-            raise ValueError("v1 has no complete per-claim source audit; verified is gated")
+            # Structural gate only: reviewers must independently establish source support.
+            complete = {"claim_id", "scope", "location", "source_version", "limitations",
+                        "verification_status", "supported_text"}
+            for s in evidence:
+                if not complete <= s.keys() or s["verification_status"] != "supported":
+                    raise ValueError("incomplete verified evidence: " + rid)
+            for scope, field in (("definition", "definition"), ("design_recommendation", "acceptance_criteria")):
+                if not any(s["scope"] == scope and s["supported_text"] == row[field] for s in evidence):
+                    raise ValueError("missing statement-bound evidence: " + rid + " " + scope)
+        if row.get("implementation_status", "conceptual") != "conceptual" or row["maturity"] != "L1":
+            raise ValueError("implementation promotion needs independent test evidence contract: " + rid)
+    for term, group in owners.items():
+        if len(group) > 1 and not all(term in r.get("shared_aliases", {}) for r in group):
+            raise ValueError("unexplained shared alias: " + term)
 
 def index(records):
     return "\n".join(["# UX Knowledge Index", "", "| ID | 中文 | English | Domain | Source |", "|---|---|---|---|---|"] + [
